@@ -4,7 +4,7 @@ import { resolveProject } from "../lib/resolve-project";
 import { unlockVaultForThisCommand } from "../lib/vault-session";
 import { createWrappedProjectKey } from "../lib/vault-client";
 import { promptConfirm } from "../lib/prompt";
-import { symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 import type { ProjectDto } from "../lib/types";
 
 export async function projectCreateCommand(name: string): Promise<void> {
@@ -15,7 +15,7 @@ export async function projectCreateCommand(name: string): Promise<void> {
     method: "POST",
     body: { id, name, wrappedProjectKey },
   });
-  console.log(`${symbols.check} Created project "${project.name}"`);
+  ui.success(`Created project "${project.name}"`);
 }
 
 export async function projectDeleteCommand(name: string, options: { yes?: boolean }): Promise<void> {
@@ -25,10 +25,10 @@ export async function projectDeleteCommand(name: string, options: { yes?: boolea
       `Permanently delete project "${project.name}" and every file in it?`,
     );
     if (!confirmed) {
-      console.log("Aborted.");
+      ui.line("Aborted.");
       return;
     }
   }
   await apiRequest(`/projects/${project.id}`, { method: "DELETE" });
-  console.log(`${symbols.check} Deleted project "${project.name}"`);
+  ui.success(`Deleted project "${project.name}"`);
 }

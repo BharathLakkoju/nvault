@@ -23,17 +23,17 @@ export default function FaqPage() {
         <Container>
           <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
 
-          <dl className="mx-auto mt-14 max-w-3xl divide-y divide-slate-200 dark:divide-slate-800">
+          <dl className="mx-auto mt-14 max-w-3xl divide-y divide-line">
             {faqs.map((faq) => (
               <div key={faq.question} className="py-6 first:pt-0">
-                <dt className="text-lg font-semibold text-slate-900 dark:text-slate-100">{faq.question}</dt>
-                <dd className="mt-3 text-slate-600 dark:text-slate-300">{faq.answer}</dd>
+                <dt className="text-lg font-semibold text-ink">{faq.question}</dt>
+                <dd className="mt-3 text-muted">{faq.answer}</dd>
               </div>
             ))}
           </dl>
 
           <div className="mx-auto mt-12 max-w-3xl text-center">
-            <p className="text-slate-600 dark:text-slate-300">Still have a question?</p>
+            <p className="text-muted">Still have a question?</p>
             <div className="mt-4">
               <CtaLink href="/contact" variant="secondary">
                 Contact us

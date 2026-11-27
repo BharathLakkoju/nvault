@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 function PostMeta({ post }: { post: BlogPost }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted">
       <time dateTime={toIsoTimestamp(post.date)}>{formatPostDate(post.date)}</time>
       <span aria-hidden>·</span>
       <span>{readingMinutes(post)} min read</span>
@@ -30,7 +30,7 @@ function TagRow({ tags }: { tags: readonly string[] }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+          className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted"
         >
           {tag}
         </span>
@@ -41,7 +41,7 @@ function TagRow({ tags }: { tags: readonly string[] }) {
 
 function FeaturedPost({ post }: { post: BlogPost }) {
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+    <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-paper transition-shadow hover:shadow-lg">
       <div className="flex flex-col gap-4 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="rounded-full bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">
@@ -49,12 +49,12 @@ function FeaturedPost({ post }: { post: BlogPost }) {
           </span>
           <PostMeta post={post} />
         </div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           <Link href={`/blog/${post.slug}`} className="focus-ring rounded after:absolute after:inset-0">
             {post.title}
           </Link>
         </h2>
-        <p className="max-w-2xl text-slate-600 dark:text-slate-300">{post.description}</p>
+        <p className="max-w-2xl text-muted">{post.description}</p>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
           <TagRow tags={post.tags} />
           <span className="text-sm font-semibold text-accent-600 transition-transform group-hover:translate-x-0.5 dark:text-accent-400">
@@ -68,14 +68,14 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 
 function PostCard({ post }: { post: BlogPost }) {
   return (
-    <article className="group relative flex h-full flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+    <article className="group relative flex h-full flex-col gap-3 rounded-xl border border-line bg-surface p-5 shadow-paper transition-shadow hover:shadow-lg">
       <PostMeta post={post} />
-      <h3 className="text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-slate-100">
+      <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink">
         <Link href={`/blog/${post.slug}`} className="focus-ring rounded after:absolute after:inset-0">
           {post.title}
         </Link>
       </h3>
-      <p className="line-clamp-3 flex-1 text-sm text-slate-600 dark:text-slate-300">{post.description}</p>
+      <p className="line-clamp-3 flex-1 text-sm text-muted">{post.description}</p>
       <TagRow tags={post.tags} />
     </article>
   );

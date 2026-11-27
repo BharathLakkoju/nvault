@@ -16,22 +16,22 @@ export default function NotFound() {
       <p className="mt-10 text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
         404
       </p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+      <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">
         This page doesn&apos;t exist
       </h1>
-      <p className="mt-3 max-w-md text-slate-600 dark:text-slate-300">
+      <p className="mt-3 max-w-md text-muted">
         The page you&apos;re looking for may have moved or never existed.
       </p>
       <div className="mt-8 flex gap-3">
         <Link
           href="/"
-          className="focus-ring inline-flex items-center rounded-md bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-700"
+          className="focus-ring inline-flex items-center rounded-md bg-accent-600 px-5 py-2.5 text-sm font-semibold text-cream hover:bg-accent-700"
         >
           Back home
         </Link>
         <Link
           href="/dashboard"
-          className="focus-ring inline-flex items-center rounded-md border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800"
+          className="focus-ring inline-flex items-center rounded-md border border-line px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-2"
         >
           Go to dashboard
         </Link>

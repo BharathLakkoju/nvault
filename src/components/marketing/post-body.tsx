@@ -18,7 +18,7 @@ export function renderInline(text: string): ReactNode {
       return (
         <code
           key={i}
-          className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em] text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+          className="rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em] text-ink"
         >
           {part.slice(1, -1)}
         </code>
@@ -26,7 +26,7 @@ export function renderInline(text: string): ReactNode {
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-slate-900 dark:text-slate-100">
+        <strong key={i} className="font-semibold text-ink">
           {part.slice(2, -2)}
         </strong>
       );
@@ -47,14 +47,14 @@ export function renderInline(text: string): ReactNode {
 function BlockView({ block }: { block: Block }) {
   switch (block.t) {
     case "h2":
-      return <h2 className="mt-12 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{block.c}</h2>;
+      return <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight text-ink">{block.c}</h2>;
     case "h3":
-      return <h3 className="mt-8 text-lg font-semibold text-slate-900 dark:text-slate-100">{block.c}</h3>;
+      return <h3 className="mt-8 text-lg font-semibold text-ink">{block.c}</h3>;
     case "p":
-      return <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-300">{renderInline(block.c)}</p>;
+      return <p className="mt-5 leading-relaxed text-muted">{renderInline(block.c)}</p>;
     case "ul":
       return (
-        <ul className="mt-5 list-disc space-y-2 pl-6 text-slate-600 dark:text-slate-300">
+        <ul className="mt-5 list-disc space-y-2 pl-6 text-muted">
           {block.c.map((item, i) => (
             <li key={i}>{renderInline(item)}</li>
           ))}
@@ -62,7 +62,7 @@ function BlockView({ block }: { block: Block }) {
       );
     case "ol":
       return (
-        <ol className="mt-5 list-decimal space-y-2 pl-6 text-slate-600 dark:text-slate-300">
+        <ol className="mt-5 list-decimal space-y-2 pl-6 text-muted">
           {block.c.map((item, i) => (
             <li key={i}>{renderInline(item)}</li>
           ))}
@@ -70,19 +70,19 @@ function BlockView({ block }: { block: Block }) {
       );
     case "code":
       return (
-        <pre className="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-slate-950 p-4 text-[13px] leading-relaxed text-slate-200 dark:border-slate-800">
+        <pre className="mt-6 overflow-x-auto rounded-lg border border-sea-deep/40 bg-sea-deep p-4 text-[13px] leading-relaxed text-cream">
           <code>{block.c}</code>
         </pre>
       );
     case "quote":
       return (
-        <blockquote className="mt-6 border-l-2 border-accent-500 pl-4 text-lg italic text-slate-700 dark:text-slate-200">
+        <blockquote className="mt-6 border-l-2 border-accent-500 pl-4 font-display text-lg italic text-ink">
           {renderInline(block.c)}
         </blockquote>
       );
     case "note":
       return (
-        <div className="mt-6 rounded-lg border border-accent-200 bg-accent-50 p-4 text-sm text-slate-700 dark:border-accent-500/30 dark:bg-accent-500/10 dark:text-slate-200">
+        <div className="mt-6 rounded-lg border border-accent-200 bg-accent-50 p-4 text-sm text-ink dark:border-accent-500/30 dark:bg-accent-500/10">
           {renderInline(block.c)}
         </div>
       );

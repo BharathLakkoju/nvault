@@ -7,6 +7,7 @@ import { resolveProjectKey } from "../lib/project-key";
 import { decryptFile, bytesToUtf8 } from "../lib/vault-client";
 import { parseDotenv } from "../lib/dotenv-parse";
 import { resolveExecutable } from "../lib/which";
+import * as ui from "../lib/ui";
 import type { DownloadedFileDto, FileDto } from "../lib/types";
 
 export const ERR_NO_DOTENV_FILES =
@@ -65,9 +66,9 @@ export async function runCommand(
         throw new Error(ERR_EMPTY_DOTENV_VARS);
       }
     }
-    console.error(WARN_ALLOW_EMPTY_RUN);
+    ui.note(WARN_ALLOW_EMPTY_RUN);
   } else {
-    console.error(`Injecting: ${envFiles.map((f) => f.filename).join(", ")}`);
+    ui.note(`Injecting: ${envFiles.map((f) => f.filename).join(", ")}`);
   }
 
   const [command, ...args] = commandParts;

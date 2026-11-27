@@ -4,7 +4,7 @@ import { useToastStore } from "@/lib/toast-store";
 import { cn } from "@/lib/cn";
 
 const kindClasses = {
-  success: "border-green-300 bg-green-50 text-green-800 dark:border-green-800 dark:bg-green-950 dark:text-green-200",
+  success: "border-ok/30 bg-ok/10 text-ok",
   error: "border-red-300 bg-red-50 text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200",
   info: "border-line bg-surface text-ink",
 };

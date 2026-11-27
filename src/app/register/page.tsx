@@ -73,12 +73,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col">
+    <div className="relative isolate flex min-h-screen flex-col bg-canvas">
       <AuroraBackground variant="auth" />
       <SiteHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-10">
         <Card className="w-full max-w-md bg-surface/80 p-6 backdrop-blur-sm">
-          <h1 className="text-lg font-semibold text-ink">Create your nvault account</h1>
+          <h1 className="font-display text-lg font-semibold text-ink">Create your nvault account</h1>
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
               <Label htmlFor="email">Email</Label>
@@ -102,7 +102,7 @@ export default function RegisterPage() {
               <p className="mt-1 text-xs text-muted">Used to log in. At least 12 characters.</p>
             </div>
 
-            <div className="rounded-md border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950">
+            <div className="rounded-md border border-warn/40 bg-warn/10 p-3">
               <Label htmlFor="vault-passphrase">Vault passphrase</Label>
               <Input
                 id="vault-passphrase"
@@ -122,7 +122,7 @@ export default function RegisterPage() {
                 value={vaultPassphraseConfirm}
                 onChange={(e) => setVaultPassphraseConfirm(e.target.value)}
               />
-              <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">
+              <p className="mt-2 text-xs text-warn">
                 This is <strong>separate from your account password</strong> and encrypts your files end-to-end.
                 nvault never has access to it — if you lose it, your encrypted files{" "}
                 <strong>cannot be recovered</strong>.

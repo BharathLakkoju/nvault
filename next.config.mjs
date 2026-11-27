@@ -41,7 +41,7 @@ const nextConfig = {
   ],
   experimental: {
     // Tree-shakes lucide-react icon imports in route bundles.
-    optimizePackageImports: ["lucide-react"],
+    optimizePackageImports: ["lucide-react", "gsap", "@gsap/react"],
   },
   async headers() {
     return [

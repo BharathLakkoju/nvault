@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import type { ZodTypeAny, infer as ZodInfer } from "zod";
+import { appOrigin } from "./env";
 
 /**
  * Replaces NestJS's exception filter + validation pipe. Route handlers throw
@@ -165,6 +166,54 @@ export async function readJsonOptional<S extends ZodTypeAny>(
     );
   }
   return result.data;
+}
+
+function isLoopbackHost(hostname: string): boolean {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+}
+
+function originFromPublicHostname(hostname: string, proto: string): string {
+  return `${proto}://${hostname}`.replace(/\/+$/, "");
+}
+
+function originFromRequestUrl(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  try {
+    const url = new URL(raw);
+    if (!url.hostname || isLoopbackHost(url.hostname)) return undefined;
+    return url.origin.replace(/\/+$/, "");
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Public origin for links returned to clients (device-login URIs, etc.).
+ * Works on Vercel without NEXT_PUBLIC_APP_URL when the request URL or
+ * forwarded host headers carry the deployment hostname.
+ */
+export function requestPublicOrigin(req: Request & { nextUrl?: URL }): string {
+  const fromNext = req.nextUrl?.hostname && !isLoopbackHost(req.nextUrl.hostname)
+    ? req.nextUrl.origin.replace(/\/+$/, "")
+    : undefined;
+  if (fromNext) return fromNext;
+
+  const fromUrl = originFromRequestUrl(req.url);
+  if (fromUrl) return fromUrl;
+
+  const forwardedHost = req.headers.get("x-forwarded-host");
+  const host = forwardedHost?.split(",")[0]?.trim() ?? req.headers.get("host")?.trim();
+  if (host) {
+    const hostname = host.includes(":") ? host.split(":")[0]! : host;
+    if (!isLoopbackHost(hostname)) {
+      const forwardedProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+      const proto =
+        forwardedProto ?? (hostname.startsWith("localhost") || hostname === "127.0.0.1" ? "http" : "https");
+      return originFromPublicHostname(hostname, proto);
+    }
+  }
+
+  return appOrigin();
 }
 
 /** Best-effort client IP for audit logging and rate limiting. */

@@ -54,6 +54,35 @@ describe("readJson body limits", () => {
   });
 });
 
+describe("requestPublicOrigin", () => {
+  const { requestPublicOrigin } = require("./http") as {
+    requestPublicOrigin: (req: Request) => string;
+  };
+
+  it("uses x-forwarded-host and x-forwarded-proto on Vercel-style requests", () => {
+    const req = new Request("http://localhost/api/v1/auth/device", {
+      method: "POST",
+      headers: {
+        host: "localhost:3000",
+        "x-forwarded-host": "nvaults.vercel.app",
+        "x-forwarded-proto": "https",
+      },
+    });
+    expect(requestPublicOrigin(req)).toBe("https://nvaults.vercel.app");
+  });
+
+  it("prefers the public hostname on the request URL", () => {
+    const req = new Request("https://nvaults.vercel.app/api/v1/auth/device", { method: "POST" });
+    expect(requestPublicOrigin(req)).toBe("https://nvaults.vercel.app");
+  });
+
+  it("uses nextUrl when the request URL is loopback but nextUrl is public", () => {
+    const req = new Request("http://127.0.0.1:3000/api/v1/auth/device", { method: "POST" });
+    Object.assign(req, { nextUrl: new URL("https://nvaults.vercel.app/api/v1/auth/device") });
+    expect(requestPublicOrigin(req)).toBe("https://nvaults.vercel.app");
+  });
+});
+
 describe("assertSameOriginCookieAuth", () => {
   const { assertSameOriginCookieAuth } = require("./http") as {
     assertSameOriginCookieAuth: (req: Request, allowedOrigin: string) => void;

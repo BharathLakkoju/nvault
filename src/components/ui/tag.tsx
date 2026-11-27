@@ -6,8 +6,8 @@ const variantClasses: Record<Variant, string> = {
   accent: "bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300",
   neutral: "bg-ink/[0.07] text-ink/80",
   outline: "border border-accent-300 text-accent-700 dark:border-accent-800 dark:text-accent-300",
-  warning: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  success: "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300",
+  warning: "bg-warn/15 text-warn",
+  success: "bg-ok/15 text-ok",
 };
 
 export function Tag({

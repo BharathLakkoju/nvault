@@ -55,7 +55,7 @@ function DeviceApproval() {
   if (done) {
     return (
       <Card className="mx-auto max-w-md p-8 text-center">
-        <h1 className="text-xl font-medium text-ink">Device approved</h1>
+        <h1 className="font-display text-xl font-medium text-ink">Device approved</h1>
         <p className="mt-2 text-sm text-muted">
           Your terminal should finish signing in automatically. You can close this tab.
         </p>
@@ -68,7 +68,7 @@ function DeviceApproval() {
 
   return (
     <Card className="mx-auto max-w-md p-8">
-      <h1 className="text-xl font-medium text-ink">Approve a CLI device</h1>
+      <h1 className="font-display text-xl font-medium text-ink">Approve a CLI device</h1>
       <p className="mt-2 text-sm text-muted">
         Enter the code shown in your terminal after running <code className="font-mono">nvault login</code>. CLI access
         requires a <Link href="/settings/billing" className="text-accent-600 hover:underline dark:text-accent-300">Pro or Team</Link>{" "}

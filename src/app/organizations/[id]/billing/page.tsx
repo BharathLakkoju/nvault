@@ -102,7 +102,7 @@ function BillingContent({ id }: { id: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-medium text-ink sm:text-[28px]">
+        <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">
           Billing — {org.organization.name}
         </h1>
         <p className="text-sm text-muted">

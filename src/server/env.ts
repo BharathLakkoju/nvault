@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Server-only environment configuration, validated once on first access.
@@ -106,7 +107,10 @@ export function storageEncryptionKey(): Buffer {
  * localhost default for dev. Never has a trailing slash.
  */
 export function appOrigin(): string {
-  const raw = env.NEXT_PUBLIC_APP_URL ?? env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const raw =
+    env.NEXT_PUBLIC_APP_URL ??
+    env.NEXT_PUBLIC_SITE_URL ??
+    (env.NODE_ENV === "development" ? "http://localhost:3000" : SITE_URL);
   return raw.replace(/\/+$/, "");
 }
 

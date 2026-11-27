@@ -49,10 +49,10 @@ export default function SecurityPage() {
         </Container>
       </Section>
 
-      <Section className="border-t border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <Section className="border-t border-line bg-surface-2 py-16">
         <Container>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Key hierarchy</h2>
-          <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Key hierarchy</h2>
+          <p className="mt-3 max-w-2xl text-muted">
             Each step wraps the next and binds an identifier as AEAD additional authenticated data, so a ciphertext or
             wrapped key cannot be silently moved onto another record.
           </p>
@@ -60,13 +60,13 @@ export default function SecurityPage() {
             {keyHierarchy.map((row, i) => (
               <li
                 key={row.layer}
-                className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-xl border border-line bg-surface p-5 shadow-paper"
               >
                 <div className="flex items-baseline gap-3">
                   <span className="text-sm font-mono text-accent-600 dark:text-accent-400">{i + 1}</span>
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{row.layer}</h3>
+                  <h3 className="text-base font-semibold text-ink">{row.layer}</h3>
                 </div>
-                <p className="mt-1.5 pl-7 text-sm text-slate-600 dark:text-slate-300">{row.detail}</p>
+                <p className="mt-1.5 pl-7 text-sm text-muted">{row.detail}</p>
               </li>
             ))}
           </ol>
@@ -113,7 +113,7 @@ export default function SecurityPage() {
               </p>
             </Prose>
 
-            <div className="mt-12 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+            <div className="mt-12 rounded-xl border border-warn/40 bg-warn/10 p-5 text-sm text-warn">
               <strong>Your responsibility:</strong> because only you hold the vault passphrase, losing it means losing
               access to the encrypted data. Keep it in a password manager and back up critical files offline.
             </div>

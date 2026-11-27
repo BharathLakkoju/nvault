@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import { db } from "../db";
-import { appOrigin } from "../env";
 import { ApiError } from "../http";
 import { createApiToken } from "./api-tokens";
 import { hashToken } from "./tokens";
@@ -55,6 +54,8 @@ export async function startDeviceAuth(opts: {
   clientName?: string;
   userAgent?: string;
   ipAddress?: string;
+  /** Browser origin for verification links (from the incoming API request). */
+  publicOrigin: string;
 }): Promise<DeviceAuthStartResult> {
   const deviceCode = randomBytes(32).toString("base64url");
   const userCode = await uniqueUserCode();
@@ -71,7 +72,7 @@ export async function startDeviceAuth(opts: {
     },
   });
 
-  const origin = appOrigin();
+  const origin = opts.publicOrigin.replace(/\/+$/, "");
   const verificationUri = `${origin}/device`;
   const displayCode = formatUserCode(userCode);
 

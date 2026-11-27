@@ -83,7 +83,7 @@ function OrganizationContent({ id }: { id: string }) {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-medium text-ink sm:text-[28px]">{org.name}</h1>
+          <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">{org.name}</h1>
           <p className="text-sm text-muted">
             /{org.slug} · you are {ROLE_LABEL[self.role].toLowerCase()}
             {self.status === "INVITED" && " · not enrolled yet"}
@@ -148,7 +148,7 @@ function OrganizationContent({ id }: { id: string }) {
               </div>
               <div className="flex items-center gap-2">
                 {m.status === "INVITED" && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+                  <span className="rounded-full bg-warn/15 px-2 py-0.5 text-xs font-medium text-warn">
                     not enrolled
                   </span>
                 )}
@@ -213,7 +213,7 @@ function OrgBillingBanner({
     <Card
       className={
         pending
-          ? "border-amber-500/40"
+          ? "border-warn/40"
           : "border-red-500/40"
       }
     >

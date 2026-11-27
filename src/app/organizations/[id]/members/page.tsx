@@ -66,7 +66,7 @@ function MembersContent({ id }: { id: string }) {
         <Link href={`/organizations/${id}`} className="text-sm text-accent-600 hover:underline">
           ← {org.name}
         </Link>
-        <h1 className="mt-1 text-2xl font-medium text-ink sm:text-[28px]">Members</h1>
+        <h1 className="mt-1 font-display text-2xl font-medium text-ink sm:text-[28px]">Members</h1>
       </div>
 
       {isAdmin && <InviteCard orgId={id} selfRole={self.role} />}

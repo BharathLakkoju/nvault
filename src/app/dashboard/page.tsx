@@ -65,7 +65,7 @@ function DashboardContent() {
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-medium text-ink sm:text-[28px]">
+          <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">
             {currentOrg ? `${currentOrg.name} · Projects` : "Projects"}
           </h1>
           <p className="mt-0.5 text-muted">
@@ -133,7 +133,7 @@ function DashboardContent() {
       </div>
 
       {atPersonalCap && (
-        <Card className="mb-4 flex flex-col gap-3 border-amber-500/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <Card className="mb-4 flex flex-col gap-3 border-warn/40 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink/70">
             You&apos;ve reached the Free plan limit of {personalCap} personal projects. Free also
             keeps the last {maxVersions} versions of each file and {plan?.freeLimits?.maxBrowserSessions ?? 2}{" "}
@@ -156,8 +156,8 @@ function DashboardContent() {
       )}
 
       {orgPending && (
-        <Card className="mb-4 flex items-start gap-3 border-amber-500/40 p-4">
-          <TriangleAlert size={18} className="mt-0.5 flex-shrink-0 fill-current text-amber-600 dark:text-amber-400" />
+        <Card className="mb-4 flex items-start gap-3 border-warn/40 p-4">
+          <TriangleAlert size={18} className="mt-0.5 flex-shrink-0 fill-current text-warn" />
           <p className="text-sm text-ink/70">
             <span className="font-medium text-ink">Finish setting up {currentOrg?.name}.</span>{" "}
             {isOrgOwner ? (

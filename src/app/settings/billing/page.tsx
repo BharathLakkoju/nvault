@@ -92,7 +92,7 @@ function BillingContent() {
 
   return (
     <div>
-      <h1 className="text-2xl font-medium text-ink sm:text-[28px]">Plans &amp; billing</h1>
+      <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">Plans &amp; billing</h1>
       <p className="mt-0.5 text-muted">
         Manage your personal plan below. Each organization has its own subscription, managed by its
         owner.
@@ -179,7 +179,7 @@ function BillingContent() {
                           pres.tone === "danger"
                             ? "text-red-600 dark:text-red-400"
                             : pres.tone === "warn"
-                              ? "text-amber-600 dark:text-amber-500"
+                              ? "text-warn"
                               : "text-muted"
                         }
                       >

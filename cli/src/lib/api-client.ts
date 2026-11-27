@@ -19,12 +19,62 @@ export class NotLoggedInError extends Error {
   }
 }
 
+/** Site origin (no path) derived from an API base URL such as `https://host/api/v1`. */
+export function siteOriginFromApiBaseUrl(apiBaseUrl: string): string {
+  return new URL(apiBaseUrl).origin;
+}
+
+function isLoopbackOrigin(origin: string): boolean {
+  try {
+    const host = new URL(origin).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Older deployments returned localhost device links when NEXT_PUBLIC_APP_URL was unset.
+ * Rewrite using the API URL the user actually passed to `nvault login`.
+ */
+export function fixDeviceVerificationUris<T extends {
+  verification_uri: string;
+  verification_uri_complete: string;
+  user_code: string;
+}>(started: T, apiBaseUrl: string): T {
+  const serverOrigin = (() => {
+    try {
+      return new URL(started.verification_uri).origin;
+    } catch {
+      return "";
+    }
+  })();
+  if (!isLoopbackOrigin(serverOrigin)) return started;
+  const siteOrigin = siteOriginFromApiBaseUrl(apiBaseUrl);
+  const verificationUri = `${siteOrigin}/device`;
+  return {
+    ...started,
+    verification_uri: verificationUri,
+    verification_uri_complete: `${verificationUri}?code=${encodeURIComponent(started.user_code)}`,
+  };
+}
+
 /** Trailing-slash-trimmed base URL, with `/api/v1` appended if the user passed a bare origin. */
 export function normalizeApiBaseUrl(raw: string): string {
-  let url = raw.trim().replace(/\/+$/, "");
-  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
-  if (!/\/api\/v\d+$/.test(url)) url = `${url}/api/v1`;
-  return url;
+  const trimmed = raw.trim();
+  const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(withScheme);
+    const path = parsed.pathname.replace(/\/+$/, "");
+    if (/\/api\/v\d+$/i.test(path)) {
+      return `${parsed.origin}${path}`;
+    }
+    return `${parsed.origin}/api/v1`;
+  } catch {
+    let url = withScheme.replace(/\/+$/, "");
+    if (!/\/api\/v\d+$/i.test(url)) url = `${url}/api/v1`;
+    return url;
+  }
 }
 
 interface Resolved {

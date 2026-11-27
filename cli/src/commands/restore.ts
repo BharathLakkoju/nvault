@@ -1,6 +1,6 @@
 import { apiRequest } from "../lib/api-client";
 import { resolveProject } from "../lib/resolve-project";
-import { symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 import type { FileDto, FileVersionSummaryDto } from "../lib/types";
 
 export interface RestoreOptions {
@@ -29,5 +29,5 @@ export async function restoreCommand(filename: string, version: string, options:
     { method: "POST", body: { versionId: target.id } },
   );
 
-  console.log(`${symbols.check} Restored v${versionNumber} as new v${result.version.versionNumber}`);
+  ui.success(`Restored v${versionNumber} as new v${result.version.versionNumber}`);
 }

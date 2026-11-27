@@ -7,9 +7,9 @@ import type { Config } from "tailwindcss";
  * that the ThemeProvider manages (persisted choice or system preference), not
  * purely by the OS media query. This lets users override their OS setting.
  *
- * The `accent` palette is resolved from CSS custom properties so a user can
- * switch the accent colour at runtime without a rebuild. Each `--accent-*`
- * variable holds an "R G B" channel triple; see globals.css for the palettes.
+ * `accent` and the `--c-*` tokens are CSS custom properties (Santorini print).
+ * The in-app shell shares `:root` in light mode; `[data-app].dark` layers on
+ * `#020202`. Each variable holds an "R G B" channel triple.
  */
 const accent = (shade: number) => `rgb(var(--accent-${shade}) / <alpha-value>)`;
 const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
@@ -38,6 +38,18 @@ const config: Config = {
         line: token("line"),
         ink: token("ink"),
         muted: token("muted"),
+        sea: token("sea"),
+        "sea-deep": token("sea-deep"),
+        cream: token("cream"),
+        ok: token("ok"),
+        warn: token("warn"),
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+      },
+      boxShadow: {
+        paper: "0 1px 0 rgb(var(--c-line) / 0.9)",
       },
     },
   },

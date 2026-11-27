@@ -126,7 +126,7 @@ function TokensContent() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-medium text-ink sm:text-[28px]">CLI access tokens</h1>
+        <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">CLI access tokens</h1>
         {cliAccess && (
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
@@ -171,7 +171,7 @@ function TokensContent() {
       </div>
 
       {!isLoading && !isError && !cliAccess && (
-        <Card className="flex flex-col gap-3 border-amber-500/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <Card className="flex flex-col gap-3 border-warn/40 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink/70">
             <span className="font-medium text-ink">CLI access is a paid feature.</span> Upgrade to
             Pro, or join a Team organization, to authenticate the <code>nvault</code> CLI and use{" "}

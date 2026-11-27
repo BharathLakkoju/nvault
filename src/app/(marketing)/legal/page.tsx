@@ -61,29 +61,29 @@ export default function LegalIndexPage() {
       <Section>
         <Container>
           <div className="mx-auto max-w-3xl">
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Legal &amp; Compliance</h1>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">Legal &amp; Compliance</h1>
+            <p className="mt-4 text-lg text-muted">
               The policies below govern your use of nvault. They are written in plain language and kept consistent with
               how the product actually works.
             </p>
 
-            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300">
-              <p className="font-semibold text-slate-900 dark:text-slate-100">Who operates nvault</p>
+            <div className="mt-6 rounded-xl border border-line bg-surface-2 p-5 text-sm text-muted">
+              <p className="font-semibold text-ink">Who operates nvault</p>
               <dl className="mt-3 space-y-1.5">
                 <div className="flex flex-wrap gap-x-2">
-                  <dt className="font-medium text-slate-700 dark:text-slate-200">Operated by:</dt>
+                  <dt className="font-medium text-ink">Operated by:</dt>
                   <dd>
                     {legalConfig.operatorName} — {legalConfig.operatorType}
                   </dd>
                 </div>
                 <div className="flex flex-wrap gap-x-2">
-                  <dt className="font-medium text-slate-700 dark:text-slate-200">Location:</dt>
+                  <dt className="font-medium text-ink">Location:</dt>
                   <dd>
                     {legalConfig.operatorAddress || legalConfig.operatorLocation}
                   </dd>
                 </div>
                 <div className="flex flex-wrap gap-x-2">
-                  <dt className="font-medium text-slate-700 dark:text-slate-200">Support:</dt>
+                  <dt className="font-medium text-ink">Support:</dt>
                   <dd>
                     <a
                       href={`mailto:${legalConfig.supportEmail}`}
@@ -94,7 +94,7 @@ export default function LegalIndexPage() {
                   </dd>
                 </div>
                 <div className="flex flex-wrap gap-x-2">
-                  <dt className="font-medium text-slate-700 dark:text-slate-200">Privacy / data protection:</dt>
+                  <dt className="font-medium text-ink">Privacy / data protection:</dt>
                   <dd>
                     <a
                       href={`mailto:${legalConfig.privacyEmail}`}
@@ -107,14 +107,14 @@ export default function LegalIndexPage() {
               </dl>
             </div>
 
-            <ul className="mt-8 divide-y divide-slate-200 dark:divide-slate-800">
+            <ul className="mt-8 divide-y divide-line">
               {documents.map((doc) => (
                 <li key={doc.href} className="py-5 first:pt-0">
                   <Link
                     href={doc.href}
-                    className="focus-ring group block rounded-lg p-2 -mx-2 hover:bg-slate-50 dark:hover:bg-slate-900"
+                    className="focus-ring group -mx-2 block rounded-lg p-2 hover:bg-surface-2"
                   >
-                    <span className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-slate-100">
+                    <span className="flex items-center gap-2 text-base font-semibold text-ink">
                       {doc.title}
                       <span
                         aria-hidden
@@ -123,13 +123,13 @@ export default function LegalIndexPage() {
                         →
                       </span>
                     </span>
-                    <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">{doc.summary}</span>
+                    <span className="mt-1 block text-sm text-muted">{doc.summary}</span>
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <p className="mt-10 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-10 text-sm text-muted">
               Effective {legalConfig.effectiveDate}. We will announce material changes in the app or by email and update
               the effective date on each document.
             </p>

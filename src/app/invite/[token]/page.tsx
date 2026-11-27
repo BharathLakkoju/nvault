@@ -63,7 +63,7 @@ function AcceptInvite({ token }: { token: string }) {
     return (
       <div className="mx-auto max-w-md space-y-4">
         <Card className="p-6 text-center">
-          <h1 className="text-base font-medium text-ink">You&apos;ve joined {done.name}</h1>
+          <h1 className="font-display text-base font-medium text-ink">You&apos;ve joined {done.name}</h1>
           <p className="mt-1 text-sm text-muted">
             One more step: enter the enrollment secret the owner shared with you to unlock the
             organization&apos;s projects.
@@ -87,7 +87,7 @@ function AcceptInvite({ token }: { token: string }) {
 
   return (
     <Card className="mx-auto max-w-md p-6 text-center">
-      <h1 className="text-base font-medium text-ink">
+      <h1 className="font-display text-base font-medium text-ink">
         Organization invitation
       </h1>
       <p className="mt-1 text-sm text-muted">

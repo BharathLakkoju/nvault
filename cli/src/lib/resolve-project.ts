@@ -1,7 +1,7 @@
 import { apiRequest } from "./api-client";
 import { detectGitRemote } from "./git";
 import { promptText } from "./prompt";
-import { color } from "./colors";
+import * as ui from "./ui";
 import type { ProjectDto } from "./types";
 
 /**
@@ -39,8 +39,9 @@ export async function resolveProject(explicitName?: string): Promise<ProjectDto>
     );
   }
 
-  console.log("\nWhich project?\n");
-  projects.forEach((p, i) => console.log(`  ${color.bold(String(i + 1))}. ${p.name}`));
+  ui.blank();
+  ui.section("Which project?");
+  projects.forEach((p, i) => ui.indent(`${ui.bold(String(i + 1))}. ${p.name}`));
   const answer = await promptText("\nEnter a number: ");
   const index = Number(answer) - 1;
   if (Number.isNaN(index) || index < 0 || index >= projects.length) {

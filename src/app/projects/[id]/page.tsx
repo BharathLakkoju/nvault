@@ -13,6 +13,7 @@ import {
   Upload,
   ChevronDown,
   ChevronUp,
+  Pencil,
   Trash2,
 } from "lucide-react";
 import { isDotenvStyleFile } from "@/lib/schemas";
@@ -83,8 +84,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-medium text-ink sm:text-[26px]">{project.name}</h1>
+          <div className="flex items-center gap-1.5">
+            <h1 className="font-display text-2xl font-medium leading-none tracking-tight text-ink sm:text-[26px]">
+              {project.name}
+            </h1>
             <RenameProjectDialog projectId={project.id} name={project.name} />
           </div>
           <p className="mt-0.5 text-muted">
@@ -156,8 +159,13 @@ function RenameProjectDialog({ projectId, name }: { projectId: string; name: str
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="h-8 px-2 text-xs text-muted">
-          Rename
+        <Button
+          variant="ghost"
+          aria-label="Rename project"
+          title="Rename"
+          className="h-7 w-7 shrink-0 p-0 text-muted hover:text-ink"
+        >
+          <Pencil size={14} />
         </Button>
       </DialogTrigger>
       <DialogContent title="Rename project">
@@ -505,7 +513,7 @@ function FileRow({
             {copyState === "busy" ? (
               <Spinner className="h-4 w-4" />
             ) : copyState === "done" ? (
-              <Check size={16} className="text-green-600 dark:text-green-400" />
+              <Check size={16} className="text-ok" />
             ) : (
               <Copy size={16} />
             )}
@@ -518,7 +526,7 @@ function FileRow({
             {downloadState === "busy" ? (
               <Spinner className="h-4 w-4" />
             ) : downloadState === "done" ? (
-              <Check size={16} className="text-green-600 dark:text-green-400" />
+              <Check size={16} className="text-ok" />
             ) : (
               <Download size={16} />
             )}
@@ -543,7 +551,7 @@ function FileRow({
               <div className="flex items-center justify-between gap-3 text-xs text-muted">
                 <span>Decrypted locally — never sent to the server</span>
                 {revealSecondsLeft !== null && (
-                  <span className="tabular-nums text-amber-700 dark:text-amber-300">
+                  <span className="tabular-nums text-warn">
                     Hiding in {revealSecondsLeft}s
                   </span>
                 )}
@@ -678,7 +686,7 @@ function VersionHistory({
                     {downloading ? (
                       <Spinner className="h-3 w-3" />
                     ) : downloaded ? (
-                      <Check size={12} className="text-green-600 dark:text-green-400" />
+                      <Check size={12} className="text-ok" />
                     ) : null}
                     {downloading ? "Downloading…" : downloaded ? "Downloaded" : "Download"}
                   </button>

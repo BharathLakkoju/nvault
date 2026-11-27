@@ -53,15 +53,15 @@ export function LegalPage({
               ← All policies
             </Link>
 
-            <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{title}</h1>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight text-ink">{title}</h1>
+            <p className="mt-2 text-sm text-muted">
               Effective {lastUpdated} · Operated by {legalConfig.operatorName}, {legalConfig.operatorDescriptor}
             </p>
-            {intro && <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">{intro}</p>}
+            {intro && <p className="mt-4 text-lg text-muted">{intro}</p>}
 
             <nav
               aria-label="Legal documents"
-              className="mt-6 flex flex-wrap gap-2 border-y border-slate-200 py-4 dark:border-slate-800"
+              className="mt-6 flex flex-wrap gap-2 border-y border-line py-4"
             >
               {legalPages.map((p) => (
                 <Link
@@ -70,8 +70,8 @@ export function LegalPage({
                   className={
                     "focus-ring rounded-full px-3 py-1 text-xs font-medium transition-colors " +
                     (p.href === path
-                      ? "bg-accent-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700")
+                      ? "bg-accent-600 text-cream"
+                      : "bg-surface-2 text-muted hover:bg-surface-3")
                   }
                   aria-current={p.href === path ? "page" : undefined}
                 >

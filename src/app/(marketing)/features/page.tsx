@@ -66,21 +66,21 @@ export default function FeaturesPage() {
                     <path d={feature.icon} />
                   </svg>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">{feature.title}</h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{feature.description}</p>
+                <h3 className="mt-4 text-base font-semibold text-ink">{feature.title}</h3>
+                <p className="mt-2 text-sm text-muted">{feature.description}</p>
               </div>
             ))}
           </div>
         </Container>
       </Section>
 
-      <Section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+      <Section className="border-t border-line bg-surface-2">
         <Container>
           <div className="mx-auto max-w-3xl space-y-12">
             {detailed.map((item) => (
               <div key={item.heading}>
-                <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">{item.heading}</h2>
-                <p className="mt-3 text-slate-600 dark:text-slate-300">{item.body}</p>
+                <h2 className="font-display text-xl font-semibold text-ink">{item.heading}</h2>
+                <p className="mt-3 text-muted">{item.body}</p>
               </div>
             ))}
           </div>

@@ -9,6 +9,26 @@ Store your `.env`, `.env.local`, `.env.production` and other config files
 encrypted, organised by project, and restore them onto any machine — WSL,
 SSH sessions, remote servers, CI — without a browser.
 
+## Develop (this repo)
+
+From the monorepo root, with the Next.js app running locally (`pnpm dev`) if you want a live API:
+
+```bash
+pnpm cli -- --help
+pnpm cli -- login --api-url http://localhost:3000
+pnpm cli -- whoami
+```
+
+`pnpm cli` rebuilds `cli/dist` then runs `cli/bin/nvault.js`. You can also work only in `cli/`:
+
+```bash
+cd cli
+pnpm build
+node bin/nvault.js --help
+```
+
+Point `--api-url` at your server (bare origin, e.g. `http://localhost:3000` or `https://nvaults.vercel.app`).
+
 ## Install
 
 ```bash

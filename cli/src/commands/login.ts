@@ -1,8 +1,13 @@
-import { apiRequestWith, normalizeApiBaseUrl, ApiError } from "../lib/api-client";
+import {
+  apiRequestWith,
+  fixDeviceVerificationUris,
+  normalizeApiBaseUrl,
+  ApiError,
+} from "../lib/api-client";
 import { writeCredentials } from "../lib/config-dir";
 import { envConfig } from "../lib/env";
 import { promptHidden, promptText } from "../lib/prompt";
-import { color, symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 
 export interface LoginOptions {
   token?: string;
@@ -48,6 +53,12 @@ async function rawRequest<T>(baseUrl: string, path: string, body?: unknown): Pro
       `${res.status} ${res.statusText}`;
     throw new ApiError(res.status, message);
   }
+  if (data === undefined) {
+    throw new ApiError(
+      res.status,
+      "The server returned an empty or non-JSON response. Use your nvault site root (e.g. https://nvaults.vercel.app), not a settings or token page.",
+    );
+  }
   return data as T;
 }
 
@@ -70,46 +81,64 @@ function sleep(ms: number): Promise<void> {
 }
 
 async function loginWithDeviceCode(apiBaseUrl: string): Promise<void> {
-  const started = await rawRequest<DeviceStartResponse>(apiBaseUrl, "/auth/device", {
-    clientName: "nvault CLI",
-  });
+  const started = fixDeviceVerificationUris(
+    await rawRequest<DeviceStartResponse>(apiBaseUrl, "/auth/device", {
+      clientName: "nvault CLI",
+    }),
+    apiBaseUrl,
+  );
+  if (!started.device_code || !started.verification_uri_complete || !started.user_code) {
+    throw new Error(
+      "The server did not start device login. Check the nvault URL (site root only, e.g. https://nvaults.vercel.app) and that the API is up to date.",
+    );
+  }
 
-  console.log(`\nOpen:\n  ${color.cyan(started.verification_uri_complete)}\n`);
-  console.log(`Code:  ${color.bold(started.user_code)}\n`);
-  console.log("Waiting for authentication…");
+  ui.blank();
+  ui.keyValuePanel("Device login", [
+    { label: "Open", value: ui.link(started.verification_uri_complete) },
+    { label: "Enter code", value: ui.bold(started.user_code) },
+  ]);
 
   const deadline = Date.now() + started.expires_in * 1000;
   let intervalMs = started.interval * 1000;
+  const wait = ui.createSpinner("Waiting for browser approval…");
+  wait.start();
 
-  while (Date.now() < deadline) {
-    await sleep(intervalMs);
-    try {
-      const result = await rawRequest<DevicePollResponse>(apiBaseUrl, "/auth/device/token", {
-        device_code: started.device_code,
-      });
-      writeCredentials({ apiBaseUrl, token: result.token, userEmail: result.user.email });
-      console.log(`\n${symbols.check} Device authenticated as ${result.user.email}`);
-      return;
-    } catch (err) {
-      if (err instanceof DevicePendingError) continue;
-      if (err instanceof DeviceSlowDownError) {
-        intervalMs = Math.min(intervalMs * 1.5, 15_000);
-        continue;
+  try {
+    while (Date.now() < deadline) {
+      await sleep(intervalMs);
+      try {
+        const result = await rawRequest<DevicePollResponse>(apiBaseUrl, "/auth/device/token", {
+          device_code: started.device_code,
+        });
+        writeCredentials({ apiBaseUrl, token: result.token, userEmail: result.user.email });
+        wait.succeed(`Device authenticated as ${result.user.email}`);
+        return;
+      } catch (err) {
+        if (err instanceof DevicePendingError) continue;
+        if (err instanceof DeviceSlowDownError) {
+          intervalMs = Math.min(intervalMs * 1.5, 15_000);
+          continue;
+        }
+        wait.stop();
+        if (err instanceof ApiError && err.message === "expired_token") {
+          throw new Error("The device code expired. Run `nvault login` again.");
+        }
+        if (err instanceof ApiError && err.message === "access_denied") {
+          throw new Error("Device authorization was denied.");
+        }
+        if (err instanceof ApiError && err.status === 402) {
+          throw new Error("CLI access requires a Pro or Team plan. Upgrade in the web app, then try again.");
+        }
+        throw err;
       }
-      if (err instanceof ApiError && err.message === "expired_token") {
-        throw new Error("The device code expired. Run `nvault login` again.");
-      }
-      if (err instanceof ApiError && err.message === "access_denied") {
-        throw new Error("Device authorization was denied.");
-      }
-      if (err instanceof ApiError && err.status === 402) {
-        throw new Error("CLI access requires a Pro or Team plan. Upgrade in the web app, then try again.");
-      }
-      throw err;
     }
+    wait.fail("Timed out waiting for device approval");
+    throw new Error("Timed out waiting for device approval. Run `nvault login` again.");
+  } catch (err) {
+    wait.stop();
+    throw err;
   }
-
-  throw new Error("Timed out waiting for device approval. Run `nvault login` again.");
 }
 
 /**
@@ -169,17 +198,23 @@ async function loginWithToken(options: LoginOptions): Promise<void> {
     if (nonInteractive) {
       throw new Error("Pass --token <token> (or set NVAULT_TOKEN) when logging in non-interactively.");
     }
-    console.log(`\nCreate a token at ${color.cyan(`${apiBaseUrl.replace(/\/api\/v\d+$/, "")}/settings/tokens`)}\n`);
+    ui.blank();
+    ui.line(`Create a token at ${ui.link(`${apiBaseUrl.replace(/\/api\/v\d+$/, "")}/settings/tokens`)}`);
+    ui.blank();
     token = (await promptHidden("Paste your access token: ")).trim();
   }
   if (!token.startsWith("evk_")) {
     throw new Error("That doesn't look like an nvault access token (expected an `evk_…` value).");
   }
 
+  const validating = ui.createSpinner("Validating token…");
+  validating.start();
+
   let me: { user: { email: string } };
   try {
     me = await apiRequestWith<{ user: { email: string } }>(apiBaseUrl, token, "/auth/me");
   } catch (err) {
+    validating.fail("Token rejected");
     if (err instanceof ApiError && err.status === 401) {
       throw new Error("That token was rejected. It may be revoked, expired, or for a different server.");
     }
@@ -187,5 +222,5 @@ async function loginWithToken(options: LoginOptions): Promise<void> {
   }
 
   writeCredentials({ apiBaseUrl, token, userEmail: me.user.email });
-  console.log(`\n${symbols.check} Logged in as ${me.user.email}`);
+  validating.succeed(`Logged in as ${me.user.email}`);
 }

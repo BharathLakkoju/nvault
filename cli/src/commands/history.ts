@@ -1,5 +1,6 @@
 import { apiRequest } from "../lib/api-client";
 import { resolveProject } from "../lib/resolve-project";
+import * as ui from "../lib/ui";
 import type { FileDto, FileVersionSummaryDto } from "../lib/types";
 
 export interface HistoryOptions {
@@ -22,13 +23,12 @@ export async function historyCommand(filename: string, options: HistoryOptions):
     limit?: number | null;
   }>(`/projects/${project.id}/files/${file.id}/versions`);
 
-  console.log(`${filename}\n`);
+  ui.section(filename);
   for (const v of versions) {
-    console.log(`v${v.versionNumber}   ${formatDate(v.createdAt)}${v.isCurrent ? "   current" : ""}`);
+    ui.line(`v${v.versionNumber}   ${formatDate(v.createdAt)}${v.isCurrent ? "   current" : ""}`);
   }
   if (capped) {
-    console.log(
-      `\nFree keeps the last ${limit ?? 2} versions of each file — upgrade to Pro for full history.`,
-    );
+    ui.blank();
+    ui.hint(`Free keeps the last ${limit ?? 2} versions of each file — upgrade to Pro for full history.`);
   }
 }

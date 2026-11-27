@@ -1,11 +1,11 @@
 import { apiRequest } from "../lib/api-client";
 import { clearCredentials, readCredentials } from "../lib/config-dir";
-import { symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 
 export async function logoutCommand(): Promise<void> {
   const creds = readCredentials();
   if (!creds) {
-    console.log("Already logged out.");
+    ui.line("Already logged out.");
     return;
   }
 
@@ -16,5 +16,5 @@ export async function logoutCommand(): Promise<void> {
   }
 
   clearCredentials();
-  console.log(`${symbols.check} Logged out — this device's token has been revoked on the server.`);
+  ui.success("Logged out — this device's token has been revoked on the server.");
 }

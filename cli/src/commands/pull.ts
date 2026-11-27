@@ -6,7 +6,7 @@ import { unlockVaultForThisCommand } from "../lib/vault-session";
 import { resolveProjectKey } from "../lib/project-key";
 import { decryptFile } from "../lib/vault-client";
 import { promptConfirm } from "../lib/prompt";
-import { symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 import type { DownloadedFileDto, FileDto, ProjectDto } from "../lib/types";
 
 export interface PullOptions {
@@ -26,7 +26,7 @@ async function writeWithBackup(cwd: string, filename: string, content: Uint8Arra
     }
     const backupPath = `${path}.bak.${Date.now()}`;
     renameSync(path, backupPath);
-    console.log(`  (backed up existing ${filename} to ${backupPath.split("/").pop()})`);
+    ui.indent(`(backed up existing ${filename} to ${backupPath.split("/").pop()})`);
   }
   writeFileSync(path, content);
   return true;
@@ -45,35 +45,60 @@ export async function pullCommand(
   const session = await unlockVaultForThisCommand();
   const projectKey = await resolveProjectKey(project, session);
 
-  console.log(`\n${project.name}\n`);
-
   const { files } = await apiRequest<{ files: FileDto[] }>(`/projects/${project.id}/files`);
   const targets = filename ? [filename] : files.filter((f) => f.currentVersion).map((f) => f.filename);
 
   if (targets.length === 0) {
-    console.log("No files to restore.");
+    ui.line(`No files to restore in ${project.name}.`);
     return;
   }
 
+  ui.blank();
+  ui.keyValuePanel("Pull", [
+    { label: "Project", value: ui.bold(project.name) },
+    { label: "Directory", value: cwd },
+    { label: "Files", value: String(targets.length) },
+  ]);
+  ui.blank();
+
+  const restore = ui.createSpinner("Decrypting and restoring…");
+  restore.start();
+  const outcomes: string[][] = [];
   let written = 0;
-  for (const name of targets) {
-    const file = files.find((f) => f.filename === name);
-    if (!file?.currentVersion) {
-      console.log(`  ${symbols.warn} ${name} not found in this project`);
-      continue;
+
+  try {
+    for (const name of targets) {
+      restore.update(`Restoring ${name}…`);
+      const file = files.find((f) => f.filename === name);
+      if (!file?.currentVersion) {
+        outcomes.push([name, "not in project"]);
+        continue;
+      }
+      const downloaded = await apiRequest<DownloadedFileDto>(
+        `/projects/${project.id}/files/${file.id}/versions/${file.currentVersion.id}`,
+      );
+      const plaintext = await decryptFile(projectKey, downloaded.payload);
+      const wrote = await writeWithBackup(cwd, name, plaintext, options.yes);
+      if (wrote) {
+        outcomes.push([name, "restored"]);
+        written++;
+      } else {
+        outcomes.push([name, "skipped (unchanged)"]);
+      }
     }
-    const downloaded = await apiRequest<DownloadedFileDto>(
-      `/projects/${project.id}/files/${file.id}/versions/${file.currentVersion.id}`,
-    );
-    const plaintext = await decryptFile(projectKey, downloaded.payload);
-    const wrote = await writeWithBackup(cwd, name, plaintext, options.yes);
-    if (wrote) {
-      console.log(`${symbols.check} ${name}`);
-      written++;
-    } else {
-      console.log(`  (skipped ${name})`);
-    }
+    restore.succeed(`${written} file(s) restored`);
+  } catch (err) {
+    restore.stop();
+    throw err;
   }
 
-  console.log(`\n${written} file(s) restored`);
+  ui.blank();
+  ui.boxedTable(
+    project.name,
+    [
+      { header: "File", minWidth: 16 },
+      { header: "Result", minWidth: 14, align: "right" },
+    ],
+    outcomes,
+  );
 }

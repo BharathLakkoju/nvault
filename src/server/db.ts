@@ -20,14 +20,33 @@ const adapter =
   globalForPrisma.prismaAdapter ??
   new PrismaPg({ connectionString: process.env.DATABASE_URL });
 
-export const db =
-  globalForPrisma.prisma ??
-  new PrismaClient({
+function createPrismaClient(): PrismaClient {
+  return new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = db;
-  globalForPrisma.prismaAdapter = adapter;
 }
+
+/** Delegates added after a schema change — used to detect a stale cached client in dev. */
+function clientHasCurrentSchema(client: PrismaClient): boolean {
+  return "deviceAuthRequest" in client;
+}
+
+function resolvePrismaClient(): PrismaClient {
+  const cached = globalForPrisma.prisma;
+  if (cached && clientHasCurrentSchema(cached)) return cached;
+
+  if (cached && process.env.NODE_ENV !== "production") {
+    void cached.$disconnect().catch(() => {});
+    globalForPrisma.prisma = undefined;
+  }
+
+  const client = createPrismaClient();
+  if (process.env.NODE_ENV !== "production") {
+    globalForPrisma.prisma = client;
+    globalForPrisma.prismaAdapter = adapter;
+  }
+  return client;
+}
+
+export const db = resolvePrismaClient();

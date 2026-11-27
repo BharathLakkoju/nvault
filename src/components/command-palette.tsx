@@ -169,7 +169,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex justify-center bg-slate-950/55 px-4 pt-[14vh] [animation:dc-fade-in_.12s_ease-out]"
+      className="fixed inset-0 z-[60] flex justify-center bg-sea-deep/55 px-4 pt-[14vh] [animation:dc-fade-in_.12s_ease-out]"
       onClick={() => onOpenChange(false)}
     >
       <div

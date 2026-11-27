@@ -1,7 +1,7 @@
 import { apiRequest } from "../lib/api-client";
 import { resolveProject } from "../lib/resolve-project";
 import { promptConfirm } from "../lib/prompt";
-import { symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 import type { FileDto } from "../lib/types";
 
 export interface DeleteOptions {
@@ -21,11 +21,11 @@ export async function deleteCommand(projectName: string, filename: string, optio
       `Permanently delete "${filename}" and all of its version history from "${project.name}"?`,
     );
     if (!confirmed) {
-      console.log("Aborted.");
+      ui.line("Aborted.");
       return;
     }
   }
 
   await apiRequest(`/projects/${project.id}/files/${file.id}`, { method: "DELETE" });
-  console.log(`${symbols.check} Deleted ${filename}`);
+  ui.success(`Deleted ${filename}`);
 }

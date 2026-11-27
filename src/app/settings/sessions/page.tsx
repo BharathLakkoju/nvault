@@ -57,7 +57,7 @@ function SessionsContent() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-medium text-ink sm:text-[28px]">Sessions</h1>
+        <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">Sessions</h1>
         {active.length > 1 && (
           <Button
             variant="secondary"
@@ -86,7 +86,7 @@ function SessionsContent() {
                 <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
                   {shortUserAgent(s.userAgent)}
                   {s.current && (
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs text-emerald-700 dark:text-emerald-300">
+                    <span className="rounded-full bg-ok/15 px-2 py-0.5 text-xs text-ok">
                       this session
                     </span>
                   )}

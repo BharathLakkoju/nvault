@@ -79,7 +79,7 @@ const operatorAddressEnv = process.env.NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS?.trim(
 
 export const legalConfig = {
   /** The name nvault is operated under. */
-  operatorName: process.env.NEXT_PUBLIC_LEGAL_OPERATOR_NAME ?? "[Your name]",
+  operatorName: process.env.NEXT_PUBLIC_LEGAL_OPERATOR_NAME ?? "BharathLakkoju",
   /** How the operator is described — an individual, not a registered entity. */
   operatorType: "an individual (sole operator; not a registered company)",
   /** Short descriptor used in running prose. */

@@ -73,20 +73,20 @@ export default function CliPage() {
       </Section>
 
       {/* Installation */}
-      <Section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+      <Section className="border-t border-line bg-surface-2">
         <Container>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Installation</h2>
-          <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Installation</h2>
+          <p className="mt-3 max-w-2xl text-muted">
             The CLI ships on npm as{" "}
-            <code className="rounded bg-slate-200 px-1.5 py-0.5 text-[0.85em] dark:bg-slate-800">@lbharath/nvault</code>{" "}
+            <code className="rounded bg-surface-3 px-1.5 py-0.5 text-[0.85em]">@lbharath/nvault</code>{" "}
             — a single self-contained bundle with no transitive runtime dependencies. The installed command is{" "}
-            <code className="rounded bg-slate-200 px-1.5 py-0.5 text-[0.85em] dark:bg-slate-800">nvault</code>. Requires
+            <code className="rounded bg-surface-3 px-1.5 py-0.5 text-[0.85em]">nvault</code>. Requires
             Node.js 20 or newer.
           </p>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Install globally</h3>
+              <h3 className="text-sm font-semibold text-ink">Install globally</h3>
               <div className="mt-2">
                 <CommandBlock>
                   {"npm install -g @lbharath/nvault\n# or: pnpm add -g @lbharath/nvault\n# or: yarn global add @lbharath/nvault"}
@@ -95,22 +95,22 @@ export default function CliPage() {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Run without installing</h3>
+              <h3 className="text-sm font-semibold text-ink">Run without installing</h3>
               <div className="mt-2">
                 <CommandBlock>{"npx @lbharath/nvault --help"}</CommandBlock>
               </div>
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-2 text-xs text-muted">
                 Handy on CI and throwaway machines where a global install is not worth it.
               </p>
             </div>
           </div>
 
-          <h3 className="mt-10 text-sm font-semibold text-slate-900 dark:text-slate-100">Verify the install</h3>
+          <h3 className="mt-10 text-sm font-semibold text-ink">Verify the install</h3>
           <div className="mt-2 max-w-md">
             <CommandBlock>{"nvault --version\nnvault --help"}</CommandBlock>
           </div>
 
-          <p className="mt-10 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-10 max-w-2xl text-sm text-muted">
             Homebrew, Scoop, and a <code>curl | sh</code> installer are planned for a later release. Until then, use npm or{" "}
             <code>npx</code> above.
           </p>
@@ -129,8 +129,8 @@ export default function CliPage() {
           <div className="mx-auto mt-14 max-w-3xl space-y-16">
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">1. Restore a project</h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                <h3 className="font-display text-lg font-semibold text-ink">1. Restore a project</h3>
+                <p className="mt-2 text-sm text-muted">
                   Clone the repo, <code>cd</code> in, and let <code>init</code> match the project from your Git remote.
                   Nothing on disk is overwritten without a prompt.
                 </p>
@@ -159,8 +159,8 @@ export default function CliPage() {
 
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">2. Push a change</h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                <h3 className="font-display text-lg font-semibold text-ink">2. Push a change</h3>
+                <p className="mt-2 text-sm text-muted">
                   Edit a file, push it, and it becomes a new version. Sensitive filenames get a warning before upload.
                 </p>
               </div>
@@ -185,8 +185,8 @@ export default function CliPage() {
 
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">3. Run without a .env</h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                <h3 className="font-display text-lg font-semibold text-ink">3. Run without a .env</h3>
+                <p className="mt-2 text-sm text-muted">
                   <code>nvault run</code> decrypts in memory and injects the values into the child process. No file is
                   written to disk. See{" "}
                   <Link href="/blog/roadmap-nvault-run" className="font-medium text-accent-600 hover:underline dark:text-accent-400">
@@ -215,18 +215,18 @@ export default function CliPage() {
       </Section>
 
       {/* Command reference */}
-      <Section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+      <Section className="border-t border-line bg-surface-2">
         <Container>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Command reference</h2>
-          <div className="mt-8 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Command reference</h2>
+          <div className="mt-8 overflow-x-auto rounded-xl border border-line">
             <table className="w-full text-left text-sm">
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-line">
                 {commands.map((row) => (
-                  <tr key={row.cmd} className="bg-white dark:bg-slate-900">
+                  <tr key={row.cmd} className="bg-surface">
                     <td className="whitespace-nowrap px-4 py-3 align-top font-mono text-[13px] text-accent-600 dark:text-accent-400">
                       {row.cmd}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{row.desc}</td>
+                    <td className="px-4 py-3 text-muted">{row.desc}</td>
                   </tr>
                 ))}
               </tbody>

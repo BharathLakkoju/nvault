@@ -1,4 +1,5 @@
 import { apiRequest } from "../lib/api-client";
+import * as ui from "../lib/ui";
 import type { OrganizationSummaryDto } from "../lib/types";
 
 export async function orgsCommand(): Promise<void> {
@@ -6,10 +7,10 @@ export async function orgsCommand(): Promise<void> {
     "/organizations",
   );
   if (organizations.length === 0) {
-    console.log("You're not in any organization. Create one from the web app.");
+    ui.line("You're not in any organization. Create one from the web app.");
     return;
   }
-  console.log("Organizations\n");
+  ui.section("Organizations");
   for (const org of organizations) {
     const role = org.role ? org.role.toLowerCase() : "member";
     const notes: string[] = [];
@@ -17,9 +18,8 @@ export async function orgsCommand(): Promise<void> {
     if (org.orgStatus === "PENDING_PAYMENT") notes.push("payment pending");
     if (org.orgStatus === "SUSPENDED") notes.push("subscription inactive");
     const suffix = notes.length ? `  (${notes.join(", ")})` : "";
-    console.log(
-      `  ${org.name}  ·  ${role}  ·  ${org.projectCount ?? 0} project${org.projectCount === 1 ? "" : "s"}${suffix}`,
-    );
+    ui.indent(`${org.name}  ·  ${role}  ·  ${org.projectCount ?? 0} project${org.projectCount === 1 ? "" : "s"}${suffix}`);
   }
-  console.log("\nCreate organizations and manage billing & members from the web app.");
+  ui.blank();
+  ui.hint("Create organizations and manage billing & members from the web app.");
 }

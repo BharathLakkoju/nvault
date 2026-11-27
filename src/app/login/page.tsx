@@ -38,12 +38,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col">
+    <div className="relative isolate flex min-h-screen flex-col bg-canvas">
       <AuroraBackground variant="auth" />
       <SiteHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-10">
         <Card className="w-full max-w-sm bg-surface/80 p-6 backdrop-blur-sm">
-          <h1 className="text-lg font-semibold text-ink">Log in to nvault</h1>
+          <h1 className="font-display text-lg font-semibold text-ink">Log in to nvault</h1>
           <p className="mt-1 text-sm text-muted">Your development environment, available anywhere.</p>
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>

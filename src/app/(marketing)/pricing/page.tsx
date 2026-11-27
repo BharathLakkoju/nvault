@@ -125,8 +125,8 @@ export default function PricingPage() {
                 className={
                   "flex flex-col rounded-2xl border p-6 " +
                   (tier.featured
-                    ? "border-accent-500 bg-white shadow-lg dark:border-accent-500/60 dark:bg-slate-900"
-                    : "border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900")
+                    ? "border-accent-500 bg-surface shadow-paper dark:border-accent-500/60"
+                    : "border-line bg-surface")
                 }
               >
                 {tier.featured && (
@@ -134,19 +134,19 @@ export default function PricingPage() {
                     Most popular
                   </span>
                 )}
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{tier.name}</h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{tier.description}</p>
+                <h3 className="font-display text-lg font-semibold text-ink">{tier.name}</h3>
+                <p className="mt-2 text-sm text-muted">{tier.description}</p>
                 <div className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                   {tier.pricePrefix && (
-                    <span className="text-sm text-slate-500 dark:text-slate-400">
+                    <span className="text-sm text-muted">
                       {tier.pricePrefix}
                     </span>
                   )}
-                  <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                  <span className="font-display text-3xl font-semibold tracking-tight text-ink">
                     {tier.price}
                   </span>
                   {tier.cadence && (
-                    <span className="text-sm text-slate-500 dark:text-slate-400">
+                    <span className="text-sm text-muted">
                       {tier.cadence}
                     </span>
                   )}
@@ -157,7 +157,7 @@ export default function PricingPage() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-accent-600 dark:text-accent-400" aria-hidden>
                         <path d="m20 6-11 11-5-5" />
                       </svg>
-                      <span className="text-slate-600 dark:text-slate-300">{feature}</span>
+                      <span className="text-muted">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -172,15 +172,15 @@ export default function PricingPage() {
         </Container>
       </Section>
 
-      <Section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+      <Section className="border-t border-line bg-surface-2">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Pricing questions</h2>
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Pricing questions</h2>
             <dl className="mt-8 space-y-6">
               {pricingFaqs.map((faq) => (
                 <div key={faq.question}>
-                  <dt className="text-base font-semibold text-slate-900 dark:text-slate-100">{faq.question}</dt>
-                  <dd className="mt-2 text-sm text-slate-600 dark:text-slate-300">{faq.answer}</dd>
+                  <dt className="text-base font-semibold text-ink">{faq.question}</dt>
+                  <dd className="mt-2 text-sm text-muted">{faq.answer}</dd>
                 </div>
               ))}
             </dl>

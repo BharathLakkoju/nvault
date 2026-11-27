@@ -6,6 +6,7 @@ import { fileFingerprintHex } from "../lib/vault-client";
 import { resolveProjectKey } from "../lib/project-key";
 import { unlockVaultForThisCommand } from "../lib/vault-session";
 import { symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 import type { FileDto, ProjectDto } from "../lib/types";
 
 export async function statusCommand(): Promise<void> {
@@ -13,7 +14,7 @@ export async function statusCommand(): Promise<void> {
   const remote = detectGitRemote(cwd);
 
   if (!remote) {
-    console.log("Not in a git repository with a detectable remote. Use `nvault files <project>` instead.");
+    ui.line("Not in a git repository with a detectable remote. Use `nvault files <project>` instead.");
     return;
   }
 
@@ -21,15 +22,16 @@ export async function statusCommand(): Promise<void> {
     `/projects/by-git-remote?url=${encodeURIComponent(remote)}`,
   );
   if (!project) {
-    console.log(`No nvault project matches this repository (${remote}).`);
+    ui.line(`No nvault project matches this repository (${remote}).`);
     return;
   }
 
-  console.log(`Project: ${project.name}\n`);
+  ui.line(`Project: ${ui.bold(project.name)}`);
+  ui.blank();
   const { files } = await apiRequest<{ files: FileDto[] }>(`/projects/${project.id}/files`);
 
   if (files.length === 0) {
-    console.log("No files stored in this project yet.");
+    ui.line("No files stored in this project yet.");
     return;
   }
 
@@ -39,7 +41,7 @@ export async function statusCommand(): Promise<void> {
   for (const file of files) {
     const localPath = join(cwd, file.filename);
     if (!existsSync(localPath)) {
-      console.log(`  ${symbols.warn} ${file.filename}  (not present locally — run \`nvault pull\`)`);
+      ui.indent(`${symbols.warn} ${file.filename}  (not present locally — run \`nvault pull\`)`);
       continue;
     }
     if (!file.currentVersion) continue;
@@ -48,9 +50,9 @@ export async function statusCommand(): Promise<void> {
       new Uint8Array(readFileSync(localPath)),
     );
     if (localFingerprint === file.currentVersion.plaintextFingerprint) {
-      console.log(`  ${symbols.check} ${file.filename}  up to date`);
+      ui.indent(`${symbols.check} ${file.filename}  up to date`);
     } else {
-      console.log(`  ${symbols.warn} ${file.filename}  differs from the latest stored version`);
+      ui.indent(`${symbols.warn} ${file.filename}  differs from the latest stored version`);
     }
   }
 }

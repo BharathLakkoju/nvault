@@ -22,7 +22,7 @@ export function EnrollmentSecretReveal({
   const [revealed, setRevealed] = useState(false);
 
   return (
-    <div className="space-y-3 rounded-md border border-amber-500/40 bg-amber-500/[0.06] p-4">
+    <div className="space-y-3 rounded-md border border-warn/40 bg-warn/[0.06] p-4">
       <div>
         <p className="text-sm font-medium text-ink">
           {context === "rotated"

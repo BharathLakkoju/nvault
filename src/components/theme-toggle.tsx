@@ -3,7 +3,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
-import { ACCENTS, THEME_MODES, type ThemeMode } from "@/lib/theme";
+import { THEME_MODES, type ThemeMode } from "@/lib/theme";
 import { cn } from "@/lib/cn";
 
 const MODE_LABELS: Record<ThemeMode, string> = {
@@ -19,7 +19,7 @@ const MODE_ICONS: Record<ThemeMode, LucideIcon> = {
 };
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { mode, accent, isDark, setMode, setAccent } = useTheme();
+  const { mode, isDark, setMode } = useTheme();
   const TriggerIcon = isDark ? Moon : Sun;
 
   return (
@@ -45,7 +45,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           <DropdownMenu.Label className="px-2 pb-1 pt-1 text-xs font-medium uppercase tracking-wide text-muted">
             Appearance
           </DropdownMenu.Label>
-          <div className="mb-2 grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 gap-1">
             {THEME_MODES.map((m) => {
               const Icon = MODE_ICONS[m];
               return (
@@ -57,7 +57,7 @@ export function ThemeToggle({ className }: { className?: string }) {
                   className={cn(
                     "focus-ring flex flex-col items-center gap-1 rounded-md border px-1 py-2 text-xs font-medium",
                     mode === m
-                      ? "border-accent-500 bg-accent-500/10 text-accent-700 dark:bg-accent-500/15 dark:text-accent-200"
+                      ? "border-ink bg-ink/[0.06] text-ink"
                       : "border-line text-ink/70 hover:bg-ink/[0.06]",
                   )}
                 >
@@ -66,30 +66,6 @@ export function ThemeToggle({ className }: { className?: string }) {
                 </button>
               );
             })}
-          </div>
-
-          <DropdownMenu.Separator className="my-1 h-px bg-line" />
-
-          <DropdownMenu.Label className="px-2 pb-1 pt-1 text-xs font-medium uppercase tracking-wide text-muted">
-            Accent
-          </DropdownMenu.Label>
-          <div className="grid grid-cols-6 gap-1 px-1 py-1">
-            {ACCENTS.map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                onClick={() => setAccent(a.id)}
-                aria-label={a.label}
-                aria-pressed={accent === a.id}
-                title={a.label}
-                className={cn(
-                  "focus-ring flex h-7 w-7 items-center justify-center rounded-full ring-offset-2 ring-offset-surface",
-                  accent === a.id && "ring-2 ring-muted",
-                )}
-              >
-                <span className="h-4 w-4 rounded-full" style={{ backgroundColor: a.swatch }} />
-              </button>
-            ))}
           </div>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

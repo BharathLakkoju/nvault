@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <button
           aria-label="Close menu"
-          className="fixed inset-0 z-40 bg-slate-950/50 md:hidden"
+          className="fixed inset-0 z-40 bg-sea-deep/50 md:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -269,7 +269,7 @@ function Sidebar({
               collapsed && "md:hidden",
               masterKey
                 ? "bg-accent-500/15 text-accent-700 dark:text-accent-200"
-                : "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+                : "bg-warn/15 text-warn",
             )}
           >
             <ShieldCheck size={12} className="fill-current" />
@@ -431,7 +431,7 @@ function WorkspaceRow({
     status && status !== "ACTIVE"
       ? status === "SUSPENDED"
         ? "bg-red-500"
-        : "bg-amber-500"
+        : "bg-warn"
       : null;
   return (
     <DropdownMenu.Item

@@ -1,6 +1,6 @@
 import { StartDeviceAuthRequestSchema } from "@/lib/schemas";
 import { pruneExpiredDeviceAuth, startDeviceAuth } from "@/server/auth/device-auth";
-import { clientIp, handler, json, readJson } from "@/server/http";
+import { clientIp, handler, json, readJson, requestPublicOrigin } from "@/server/http";
 import { enforceRateLimit } from "@/server/ratelimit";
 
 export const runtime = "nodejs";
@@ -16,6 +16,7 @@ export const POST = handler(async (req) => {
     clientName: dto.clientName,
     userAgent: req.headers.get("user-agent") ?? undefined,
     ipAddress: ip,
+    publicOrigin: requestPublicOrigin(req),
   });
   return json(result, 201);
 });

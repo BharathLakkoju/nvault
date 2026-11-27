@@ -7,9 +7,10 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@11.23.0",
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
   "scripts": {
-    "dev": "next dev",
+    "dev": "prisma generate && next dev",
+    "postinstall": "prisma generate",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint .",
@@ -23,9 +24,12 @@
     "seed:scenarios": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.seed.config.cjs --runInBand",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev && prisma generate",
-    "prisma:deploy": "prisma migrate deploy"
+    "prisma:deploy": "prisma migrate deploy",
+    "cli:build": "pnpm --filter @lbharath/nvault build",
+    "cli": "pnpm cli:build && node cli/bin/nvault.js"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@node-rs/argon2": "^2.1.0",
     "@polar-sh/sdk": "^0.49.0",
     "@prisma/adapter-pg": "^7.10.0",
@@ -37,6 +41,7 @@
     "@simplewebauthn/server": "^14.0.2",
     "@tanstack/react-query": "^5.102.8",
     "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
     "jose": "^6.2.10",
     "lucide-react": "^1.41.0",
     "next": "^16.3.3",

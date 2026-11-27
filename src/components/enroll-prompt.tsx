@@ -21,7 +21,7 @@ export function EnrollPrompt({ orgId, onEnrolled }: { orgId: string; onEnrolled?
 
   if (!vaultUnlocked) {
     return (
-      <Card className="border-amber-500/40">
+      <Card className="border-warn/40">
         <div className="p-5 text-sm text-ink/70">
           Unlock your vault to enroll in this organization.
         </div>
@@ -49,7 +49,7 @@ export function EnrollPrompt({ orgId, onEnrolled }: { orgId: string; onEnrolled?
   }
 
   return (
-    <Card className="border-amber-500/40">
+    <Card className="border-warn/40">
       <form onSubmit={submit} className="space-y-3 p-5">
         <div>
           <p className="text-sm font-medium text-ink">Enter the organization enrollment secret</p>

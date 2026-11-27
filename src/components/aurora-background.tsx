@@ -35,16 +35,16 @@ export function AuroraBackground({
 
       {variant === "hero" ? (
         <>
-          <div className="absolute left-1/2 top-[-6rem] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-accent-400/25 blur-3xl will-change-transform dark:bg-accent-500/15 motion-safe:animate-[aurora-a_22s_ease-in-out_infinite]" />
-          <div className="absolute right-[-8rem] top-[4rem] h-[26rem] w-[26rem] rounded-full bg-sky-400/20 blur-3xl will-change-transform dark:bg-sky-500/10 motion-safe:animate-[aurora-b_26s_ease-in-out_infinite]" />
-          <div className="absolute bottom-[-10rem] left-[-6rem] h-[24rem] w-[24rem] rounded-full bg-violet-400/20 blur-3xl will-change-transform dark:bg-violet-500/10 motion-safe:animate-[aurora-c_30s_ease-in-out_infinite]" />
+          <div className="absolute left-1/2 top-[-6rem] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-accent-400/30 blur-3xl will-change-transform dark:bg-accent-500/20 motion-safe:animate-[aurora-a_22s_ease-in-out_infinite]" />
+          <div className="absolute right-[-8rem] top-[4rem] h-[26rem] w-[26rem] rounded-full bg-sea/20 blur-3xl will-change-transform dark:bg-sea/15 motion-safe:animate-[aurora-b_26s_ease-in-out_infinite]" />
+          <div className="absolute bottom-[-10rem] left-[-6rem] h-[24rem] w-[24rem] rounded-full bg-accent-300/25 blur-3xl will-change-transform dark:bg-accent-400/10 motion-safe:animate-[aurora-c_30s_ease-in-out_infinite]" />
         </>
       ) : (
         <>
-          <div className="absolute left-[-6rem] top-[-4rem] h-[28rem] w-[28rem] rounded-full bg-accent-400/25 blur-3xl will-change-transform dark:bg-accent-500/15 motion-safe:animate-[aurora-c_24s_ease-in-out_infinite]" />
-          <div className="absolute right-[-8rem] top-[2rem] h-[26rem] w-[26rem] rounded-full bg-sky-400/20 blur-3xl will-change-transform dark:bg-sky-500/10 motion-safe:animate-[aurora-b_28s_ease-in-out_infinite]" />
-          <div className="absolute bottom-[-10rem] left-1/2 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-violet-400/20 blur-3xl will-change-transform dark:bg-violet-500/10 motion-safe:animate-[aurora-a_32s_ease-in-out_infinite]" />
-          <div className="absolute bottom-[-6rem] right-[-4rem] h-[22rem] w-[22rem] rounded-full bg-accent-300/20 blur-3xl will-change-transform dark:bg-accent-400/10 motion-safe:animate-[aurora-b_34s_ease-in-out_infinite]" />
+          <div className="absolute left-[-6rem] top-[-4rem] h-[28rem] w-[28rem] rounded-full bg-accent-400/30 blur-3xl will-change-transform dark:bg-accent-500/20 motion-safe:animate-[aurora-c_24s_ease-in-out_infinite]" />
+          <div className="absolute right-[-8rem] top-[2rem] h-[26rem] w-[26rem] rounded-full bg-sea/20 blur-3xl will-change-transform dark:bg-sea/15 motion-safe:animate-[aurora-b_28s_ease-in-out_infinite]" />
+          <div className="absolute bottom-[-10rem] left-1/2 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-accent-300/25 blur-3xl will-change-transform dark:bg-accent-400/10 motion-safe:animate-[aurora-a_32s_ease-in-out_infinite]" />
+          <div className="absolute bottom-[-6rem] right-[-4rem] h-[22rem] w-[22rem] rounded-full bg-sea/15 blur-3xl will-change-transform dark:bg-sea/10 motion-safe:animate-[aurora-b_34s_ease-in-out_infinite]" />
         </>
       )}
     </div>

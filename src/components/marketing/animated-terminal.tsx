@@ -63,7 +63,7 @@ export function AnimatedTerminal({ steps, title = "nvault — bash", className }
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-slate-200 bg-slate-950 shadow-xl dark:border-slate-800",
+        "overflow-hidden rounded-xl border border-sea-deep/40 bg-sea-deep shadow-xl",
         className,
       )}
     >
@@ -71,10 +71,10 @@ export function AnimatedTerminal({ steps, title = "nvault — bash", className }
         <span className="h-3 w-3 rounded-full bg-red-400/80" />
         <span className="h-3 w-3 rounded-full bg-amber-400/80" />
         <span className="h-3 w-3 rounded-full bg-green-400/80" />
-        <span className="ml-3 truncate text-xs text-slate-400">{title}</span>
+        <span className="ml-3 truncate text-xs text-cream/55">{title}</span>
       </div>
       <pre
-        className="grid overflow-x-auto px-4 py-4 text-[13px] leading-relaxed text-slate-300"
+        className="grid overflow-x-auto px-4 py-4 text-[13px] leading-relaxed text-cream/85"
         aria-label="Terminal demonstration"
       >
         {/*
@@ -101,12 +101,12 @@ export function AnimatedTerminal({ steps, title = "nvault — bash", className }
             if (active) {
               return (
                 <span key={i}>
-                  <span className="text-emerald-400">$ </span>
+                  <span className="text-accent-300">$ </span>
                   {step.command.slice(0, typed)}
                   <Caret />
                   {"\n"}
                   {(step.output ?? []).slice(0, lines).map((line, j) => (
-                    <span key={j} className="text-slate-400">
+                    <span key={j} className="text-cream/55">
                       {line}
                       {"\n"}
                     </span>
@@ -125,11 +125,11 @@ export function AnimatedTerminal({ steps, title = "nvault — bash", className }
 function CompletedStep({ step }: { step: TerminalStep }) {
   return (
     <span>
-      <span className="text-emerald-400">$ </span>
+      <span className="text-accent-300">$ </span>
       {step.command}
       {"\n"}
       {(step.output ?? []).map((line, j) => (
-        <span key={j} className="text-slate-400">
+        <span key={j} className="text-cream/55">
           {line}
           {"\n"}
         </span>
@@ -139,5 +139,5 @@ function CompletedStep({ step }: { step: TerminalStep }) {
 }
 
 function Caret() {
-  return <span className="ml-0.5 inline-block h-3.5 w-1.5 -translate-y-px bg-slate-300 align-middle motion-safe:animate-pulse" />;
+  return <span className="ml-0.5 inline-block h-3.5 w-1.5 -translate-y-px bg-cream align-middle motion-safe:animate-pulse" />;
 }

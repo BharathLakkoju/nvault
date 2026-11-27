@@ -1,5 +1,6 @@
 import { apiRequest } from "../lib/api-client";
 import { resolveProject } from "../lib/resolve-project";
+import * as ui from "../lib/ui";
 import type { FileDto } from "../lib/types";
 
 function formatBytes(bytes: number): string {
@@ -11,13 +12,25 @@ export async function filesCommand(projectName?: string): Promise<void> {
   const project = await resolveProject(projectName);
   const { files } = await apiRequest<{ files: FileDto[] }>(`/projects/${project.id}/files`);
 
-  console.log(`${project.name}\n`);
   if (files.length === 0) {
-    console.log("No files yet.");
+    ui.line(`No files in ${project.name} yet.`);
     return;
   }
-  for (const file of files) {
-    const v = file.currentVersion;
-    console.log(`  ${file.filename}${v ? `  v${v.versionNumber}  ${formatBytes(v.plaintextSize)}` : ""}`);
-  }
+
+  ui.boxedTable(
+    project.name,
+    [
+      { header: "File", minWidth: 14 },
+      { header: "Version", minWidth: 7, align: "right" },
+      { header: "Size", minWidth: 8, align: "right" },
+    ],
+    files.map((file) => {
+      const v = file.currentVersion;
+      return [
+        file.filename,
+        v ? `v${v.versionNumber}` : "—",
+        v ? formatBytes(v.plaintextSize) : "—",
+      ];
+    }),
+  );
 }

@@ -6,7 +6,7 @@ import { unlockVaultForThisCommand } from "../lib/vault-session";
 import { resolveProjectKey } from "../lib/project-key";
 import { encryptFile } from "../lib/vault-client";
 import { promptConfirm } from "../lib/prompt";
-import { color, symbols } from "../lib/colors";
+import * as ui from "../lib/ui";
 
 const CANDIDATE_FILENAMES = [
   ".env",
@@ -46,10 +46,19 @@ export async function pushCommand(
 
   const project = await resolveProject(projectName);
 
-  console.log(`\nCurrent project: ${color.bold(project.name)}\n`);
-  console.log("Detected:\n");
-  targets.forEach((f) => console.log(`  ${f}`));
-  console.log(`\n${symbols.warn} These files contain sensitive credentials.\n`);
+  ui.blank();
+  ui.keyValuePanel("Push", [
+    { label: "Project", value: ui.bold(project.name) },
+    { label: "Directory", value: cwd },
+  ]);
+  ui.boxedTable(
+    "Files to upload",
+    [{ header: "File", minWidth: 16 }],
+    targets.map((f) => [f]),
+  );
+  ui.blank();
+  ui.warn("These files contain sensitive credentials.");
+  ui.blank();
 
   if (!options.yes) {
     if (!process.stdin.isTTY) {
@@ -57,7 +66,7 @@ export async function pushCommand(
     }
     const confirmed = await promptConfirm(`Upload ${targets.length} file(s) to "${project.name}"?`);
     if (!confirmed) {
-      console.log("Aborted.");
+      ui.line("Aborted.");
       return;
     }
   }
@@ -65,16 +74,35 @@ export async function pushCommand(
   const session = await unlockVaultForThisCommand();
   const projectKey = await resolveProjectKey(project, session);
 
-  console.log();
-  for (const f of targets) {
-    const plaintext = new Uint8Array(readFileSync(join(cwd, f)));
-    const { contentId, payload, plaintextSize, plaintextFingerprint } = await encryptFile(projectKey, plaintext);
-    const requestBody = { filename: f, payload, contentId, plaintextSize, plaintextFingerprint };
-    await apiRequest(`/projects/${project.id}/files`, {
-      method: "POST",
-      body: requestBody,
-    });
-    console.log(`${symbols.check} ${f}`);
+  const upload = ui.createSpinner("Encrypting and uploading…");
+  upload.start();
+  const uploaded: string[][] = [];
+
+  try {
+    for (const f of targets) {
+      upload.update(`Uploading ${f}…`);
+      const plaintext = new Uint8Array(readFileSync(join(cwd, f)));
+      const { contentId, payload, plaintextSize, plaintextFingerprint } = await encryptFile(projectKey, plaintext);
+      const requestBody = { filename: f, payload, contentId, plaintextSize, plaintextFingerprint };
+      await apiRequest(`/projects/${project.id}/files`, {
+        method: "POST",
+        body: requestBody,
+      });
+      uploaded.push([f, "uploaded"]);
+    }
+    upload.succeed(`${targets.length} file(s) pushed`);
+  } catch (err) {
+    upload.stop();
+    throw err;
   }
-  console.log(`\n${targets.length} file(s) pushed`);
+
+  ui.blank();
+  ui.boxedTable(
+    "Uploaded",
+    [
+      { header: "File", minWidth: 16 },
+      { header: "Status", minWidth: 10, align: "right" },
+    ],
+    uploaded,
+  );
 }

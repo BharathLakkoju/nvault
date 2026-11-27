@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { Command } from "commander";
-import { color } from "./lib/colors";
+import { die } from "./lib/ui";
 import { NotLoggedInError, ApiError } from "./lib/api-client";
 import { loginCommand } from "./commands/login";
 import { logoutCommand } from "./commands/logout";
@@ -113,15 +113,15 @@ async function main() {
     await program.parseAsync(process.argv);
   } catch (err) {
     if (err instanceof NotLoggedInError) {
-      console.error(color.red(err.message));
+      die(err.message);
       process.exit(1);
     }
     if (err instanceof ApiError) {
-      console.error(color.red(err.message));
+      die(err.message);
       process.exit(1);
     }
     if (err instanceof Error) {
-      console.error(color.red(err.message));
+      die(err.message);
       process.exit(1);
     }
     console.error(err);

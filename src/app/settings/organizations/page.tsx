@@ -35,7 +35,7 @@ function OrganizationsContent() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-medium text-ink sm:text-[28px]">Organizations</h1>
+          <h1 className="font-display text-2xl font-medium text-ink sm:text-[28px]">Organizations</h1>
           <p className="text-sm text-muted">
             Share projects and environment files with a team.
           </p>
@@ -80,7 +80,7 @@ function OrganizationsContent() {
                   {org.projectCount ?? 0} project{org.projectCount === 1 ? "" : "s"}
                   {org.status === "INVITED" && " · not enrolled"}
                   {org.orgStatus === "PENDING_PAYMENT" && (
-                    <span className="text-amber-600 dark:text-amber-500"> · payment pending</span>
+                    <span className="text-warn"> · payment pending</span>
                   )}
                   {org.orgStatus === "SUSPENDED" && (
                     <span className="text-red-600 dark:text-red-500"> · subscription inactive</span>

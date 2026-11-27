@@ -6,118 +6,67 @@
 @config "../../tailwind.config.mts";
 
 /*
- * Accent palettes
- * ---------------
- * Each variable is an "R G B" channel triple consumed by tailwind's `accent`
- * colour (see tailwind.config.mts). `:root` holds the default (indigo); a
- * `[data-accent="…"]` attribute on <html> swaps in another palette at runtime.
- * Keep these in sync with the ACCENTS list in src/lib/theme.ts.
+ * Palettes
+ * --------
+ * Channel triples consumed by tailwind (see tailwind.config.mts).
+ * `:root` is the Santorini print (cream, navy, sunset) for marketing and the
+ * in-app shell in light mode. `[data-app].dark` stacks surfaces on `#020202`.
  */
 :root {
   color-scheme: light;
 
-  --accent-50: 238 242 255;
-  --accent-100: 224 231 255;
-  --accent-200: 199 210 254;
-  --accent-300: 165 180 252;
-  --accent-400: 129 140 248;
-  --accent-500: 99 102 241;
-  --accent-600: 79 70 229;
-  --accent-700: 67 56 202;
+  --accent-50: 255 244 230;
+  --accent-100: 255 226 196;
+  --accent-200: 255 196 140;
+  --accent-300: 255 154 82;
+  --accent-400: 255 106 43;
+  --accent-500: 242 84 22;
+  --accent-600: 216 64 16;
+  --accent-700: 180 48 12;
 
-  /*
-   * Semantic surface tokens
-   * -----------------------
-   * "R G B" triples consumed by tailwind's `canvas` / `surface` / `line` /
-   * `ink` / `muted` colours. These are a FIXED neutral greyscale — the accent
-   * ramp above never bleeds into them. `:root` holds the light values
-   * (off-white paper), `:root.dark` the dark values (a flat #111111 base).
-   * Only deliberately-highlighted elements (active nav, primary buttons,
-   * links, focus rings) may use the accent; every surface stays neutral in
-   * both themes so a dark accent can never "blend into" the background.
-   */
-  --c-bg: 250 250 249;
-  --c-surface: 255 255 255;
-  --c-surface-2: 245 245 244;
-  --c-surface-3: 240 240 238;
-  --c-line: 226 226 223;
-  --c-ink: 23 23 23;
-  --c-muted: 113 113 110;
+  --c-bg: 255 246 230;
+  --c-surface: 255 251 242;
+  --c-surface-2: 253 236 208;
+  --c-surface-3: 250 226 186;
+  --c-line: 232 204 164;
+  --c-ink: 26 47 122;
+  --c-muted: 90 108 158;
+  --c-sea: 37 77 196;
+  --c-sea-deep: 29 58 132;
+  --c-cream: 255 248 238;
+  --c-ok: 47 122 96;
+  --c-warn: 180 90 28;
 }
 
-:root.dark {
+:root[data-app].dark {
   color-scheme: dark;
 
-  --c-bg: 17 17 17;
-  --c-surface: 26 26 26;
-  --c-surface-2: 34 34 34;
+  /* Layers stepped from canvas (#020202) up; text stays light for contrast. */
+  --c-bg: 2 2 2;
+  --c-surface: 8 8 8;
+  --c-surface-2: 14 14 14;
   --c-surface-3: 20 20 20;
-  --c-line: 42 42 42;
-  --c-ink: 237 237 237;
-  --c-muted: 150 150 150;
-}
-
-:root[data-accent="violet"] {
-  --accent-50: 245 243 255;
-  --accent-100: 237 233 254;
-  --accent-200: 221 214 254;
-  --accent-300: 196 181 253;
-  --accent-400: 167 139 250;
-  --accent-500: 139 92 246;
-  --accent-600: 124 58 237;
-  --accent-700: 109 40 217;
-}
-
-:root[data-accent="emerald"] {
-  --accent-50: 236 253 245;
-  --accent-100: 209 250 229;
-  --accent-200: 167 243 208;
-  --accent-300: 110 231 183;
-  --accent-400: 52 211 153;
-  --accent-500: 16 185 129;
-  --accent-600: 5 150 105;
-  --accent-700: 4 120 87;
-}
-
-:root[data-accent="rose"] {
-  --accent-50: 255 241 242;
-  --accent-100: 255 228 230;
-  --accent-200: 254 205 211;
-  --accent-300: 253 164 175;
-  --accent-400: 251 113 133;
-  --accent-500: 244 63 94;
-  --accent-600: 225 29 72;
-  --accent-700: 190 18 60;
-}
-
-:root[data-accent="amber"] {
-  --accent-50: 255 251 235;
-  --accent-100: 254 243 199;
-  --accent-200: 253 230 138;
-  --accent-300: 252 211 77;
-  --accent-400: 251 191 36;
-  --accent-500: 217 119 6;
-  --accent-600: 180 83 9;
-  --accent-700: 146 64 14;
-}
-
-:root[data-accent="sky"] {
-  --accent-50: 240 249 255;
-  --accent-100: 224 242 254;
-  --accent-200: 186 230 253;
-  --accent-300: 125 211 252;
-  --accent-400: 56 189 248;
-  --accent-500: 14 165 233;
-  --accent-600: 2 132 199;
-  --accent-700: 3 105 161;
+  --c-line: 38 38 38;
+  --c-ink: 250 250 250;
+  --c-muted: 163 163 163;
+  --c-sea: 82 82 82;
+  --c-sea-deep: 2 2 2;
+  --c-cream: 255 248 238;
+  --c-ok: 132 204 168;
+  --c-warn: 242 176 96;
 }
 
 body {
-  @apply bg-canvas text-ink;
+  @apply bg-canvas font-sans text-ink antialiased;
+}
+
+::selection {
+  background: rgb(var(--accent-500) / 0.22);
+  color: rgb(var(--c-ink));
 }
 
 .focus-ring {
-  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950;
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
 }
 
 /* Themed scrollbar for the app's scroll regions (sidebar, main, palette). */
@@ -163,17 +112,11 @@ body {
  */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--c-ink) / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-ink) / 0.06) 1px, transparent 1px);
   background-size: 3.5rem 3.5rem;
   -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 0%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 60% 60% at 50% 0%, #000 40%, transparent 100%);
-}
-
-:root.dark .bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(226 232 240 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(226 232 240 / 0.06) 1px, transparent 1px);
 }
 
 /* Centre-masked grid — for backgrounds behind a centred card (auth pages). */
@@ -212,7 +155,7 @@ body {
   }
 }
 
-/* Applied briefly while toggling theme/accent to avoid mid-transition flicker. */
+/* Applied briefly while toggling theme to avoid mid-transition flicker. */
 html.nv-suppress-transitions *,
 html.nv-suppress-transitions *::before,
 html.nv-suppress-transitions *::after {

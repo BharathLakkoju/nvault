@@ -49,22 +49,22 @@ export default function ContactPage() {
             {channels.map((channel) => (
               <div
                 key={channel.label}
-                className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-xl border border-line bg-surface p-6 shadow-paper"
               >
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{channel.label}</h2>
+                <h2 className="text-sm font-semibold text-ink">{channel.label}</h2>
                 <a
                   href={channel.href}
                   className="focus-ring mt-2 inline-block rounded font-medium text-accent-600 hover:underline dark:text-accent-400"
                 >
                   {channel.value}
                 </a>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{channel.note}</p>
+                <p className="mt-2 text-sm text-muted">{channel.note}</p>
               </div>
             ))}
           </div>
 
-          <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Operator details</h2>
+          <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-line bg-surface-2 p-6 text-sm text-muted">
+            <h2 className="text-sm font-semibold text-ink">Operator details</h2>
             <p className="mt-2">
               nvault is operated by {legalConfig.operatorName} ({legalConfig.operatorType}), based in{" "}
               {legalConfig.operatorLocation}.

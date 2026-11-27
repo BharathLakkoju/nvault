@@ -55,7 +55,7 @@ function ActivityContent({ id }: { id: string }) {
             ← {org.organization.name}
           </Link>
         )}
-        <h1 className="mt-1 text-2xl font-medium text-ink sm:text-[28px]">Activity</h1>
+        <h1 className="mt-1 font-display text-2xl font-medium text-ink sm:text-[28px]">Activity</h1>
       </div>
 
       <Card>

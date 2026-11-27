@@ -50,9 +50,8 @@ export default function CookiePolicyPage() {
 
       <h2>2. Local storage (not cookies)</h2>
       <p>
-        The marketing site and app store two small preference values in your browser&apos;s <code>localStorage</code>:
-        your theme (light / dark / system) and your accent colour. These never leave your device and are not sent to
-        our servers.
+        The app stores one small preference value in your browser&apos;s <code>localStorage</code>: your theme (light /
+        dark / system). It never leaves your device and is not sent to our servers.
       </p>
 
       <h2>3. What we do not use</h2>
