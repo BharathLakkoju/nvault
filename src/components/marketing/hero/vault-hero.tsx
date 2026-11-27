@@ -13,7 +13,7 @@ export function VaultHero() {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-backdrop.jpg"
+          src="/images/hero-backdrop.png"
           alt="Illustrated Santorini coastline at sunset, orange sky over a blue sea"
           fill
           priority
